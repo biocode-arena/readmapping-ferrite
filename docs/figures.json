@@ -1,0 +1,27 @@
+{
+  "flow_has_accent_key": false,
+  "flow_stage_count": 13,
+  "flow_stage_titles": [
+    "Index reference minimizers",
+    "Estimate insert sizes",
+    "Collect read seed hits",
+    "Rescue repetitive seeds",
+    "Group hits by diagonal",
+    "Score ungapped",
+    "Chain anchors",
+    "Align with affine gaps",
+    "Reseed weak mates",
+    "Rescue mate placements",
+    "Choose mate placements",
+    "Build CIGAR from anchors",
+    "Assign MAPQ and emit SAM"
+  ],
+  "tool": "Ferrite",
+  "category": "readmapping",
+  "ontology_task": "readmapping",
+  "feed_date": "2026-11-11",
+  "ontology_row_count": 47,
+  "tool_method_count": 16,
+  "ontology_outside_count": 0,
+  "ontology_alt": "Ferrite ranks 8 of 21 in readmapping (Combined 84.6, SOTA baseline 83.5). It uses 16 ontology methods; 0 are outside the reference library."
+}

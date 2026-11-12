@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1589" viewBox="0 0 480 1589" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, sans-serif" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">How Ferrite works</title>
+<desc id="figure-description">Ferrite, readmapping: 13 stages of the default run, with code evidence.</desc>
+<rect x="0.5" y="0.5" width="479" height="1588" fill="#ffffff" stroke="#d5dde1" rx="8"/>
+<text x="16" y="29.4" font-size="15" fill="#202c3a" font-weight="600">Ferrite</text>
+<text x="16" y="49.32" font-size="12" fill="#56657a">readmapping · default run as benchmarked</text>
+<defs><marker id="arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#56657a"/></marker></defs>
+<path d="M240,225 V249" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,338 V362" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,451 V475" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,564 V588" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,677 V689 H124 V701" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,677 V689 H356 V701" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M124,823 V835 H240 V847" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M356,823 V835 H240 V847" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,936 V960" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1049 V1073" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1162 V1186" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1275 V1299" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1388 V1412" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1501 V1525" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M125,112 V136" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="reference"/>
+<path d="M355,112 V136" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="manifest"/>
+<g data-stage="index">
+<rect x="16" y="136" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="155.96" font-size="11" fill="#56657a" font-weight="600">Reference index · Seeding</text>
+<text x="28" y="178.04" font-size="14" fill="#202c3a" font-weight="600">Index reference minimizers</text>
+<text x="28" y="198.32" font-size="12" fill="#56657a">Store canonical minimizer hashes, positions and strands; k/w: paired</text>
+<text x="28" y="213.32" font-size="12" fill="#56657a">16/7, ONT 15/10, HiFi 19/10.</text>
+</g>
+<g data-stage="insert">
+<rect x="16" y="249" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="268.96" font-size="11" fill="#56657a" font-weight="600">Paired end handling · If 2+ files</text>
+<text x="28" y="291.04" font-size="14" fill="#202c3a" font-weight="600">Estimate insert sizes</text>
+<text x="28" y="311.32" font-size="12" fill="#56657a">Probe ≤30,000 pairs; fit mean/SD from MAPQ ≥30 pairs, trimming 5 %</text>
+<text x="28" y="326.32" font-size="12" fill="#56657a">per tail; fallback 350±150 bp.</text>
+</g>
+<g data-stage="hits">
+<rect x="16" y="362" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="381.96" font-size="11" fill="#56657a" font-weight="600">Candidate selection</text>
+<text x="28" y="404.04" font-size="14" fill="#202c3a" font-weight="600">Collect read seed hits</text>
+<text x="28" y="424.32" font-size="12" fill="#56657a">Query minimizers rarest first: seed caps 1,500 paired/1,000 long; hit</text>
+<text x="28" y="439.32" font-size="12" fill="#56657a">budgets 2,000/20,000.</text>
+</g>
+<g data-stage="repeat_seeds">
+<rect x="16" y="475" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="494.96" font-size="11" fill="#56657a" font-weight="600">Candidate selection · If paired, no hits</text>
+<text x="28" y="517.04" font-size="14" fill="#202c3a" font-weight="600">Rescue repetitive seeds</text>
+<text x="28" y="537.32" font-size="12" fill="#56657a">Retry paired seeds with ≤16,000 copies; stop after ≥16,000 hits,</text>
+<text x="28" y="552.32" font-size="12" fill="#56657a">adding each seed&#x27;s full hit list.</text>
+</g>
+<g data-stage="groups">
+<rect x="16" y="588" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="607.96" font-size="11" fill="#56657a" font-weight="600">Candidate selection</text>
+<text x="28" y="630.04" font-size="14" fill="#202c3a" font-weight="600">Group hits by diagonal</text>
+<text x="28" y="650.32" font-size="12" fill="#56657a">Group strand/diagonal hits: paired gap ≤24 bp, keep 80; single gap</text>
+<text x="28" y="665.32" font-size="12" fill="#56657a">≤max(200,read length/8), keep 10.</text>
+</g>
+<g data-stage="ungapped">
+<rect x="16" y="701" width="216" height="122" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="720.96" font-size="11" fill="#56657a" font-weight="600">Base level alignment · If paired</text>
+<text x="28" y="743.04" font-size="14" fill="#202c3a" font-weight="600">Score ungapped</text>
+<text x="28" y="763.32" font-size="12" fill="#56657a">For read length L: match +1,</text>
+<text x="28" y="778.32" font-size="12" fill="#56657a">mismatch −4; skip DP at</text>
+<text x="28" y="793.32" font-size="12" fill="#56657a">≤floor(0.03L)+1 mismatches.</text>
+</g>
+<g data-stage="chain">
+<rect x="248" y="701" width="216" height="122" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="260" y="720.96" font-size="11" fill="#56657a" font-weight="600">Candidate selection · If 1 file</text>
+<text x="260" y="743.04" font-size="14" fill="#202c3a" font-weight="600">Chain anchors</text>
+<text x="260" y="763.32" font-size="12" fill="#56657a">Collinear DP: 40 predecessors,</text>
+<text x="260" y="778.32" font-size="12" fill="#56657a">or 16 if &gt;4,000 anchors; stop</text>
+<text x="260" y="793.32" font-size="12" fill="#56657a">when hits × k &lt; floor(best/4).</text>
+<text x="260" y="807.96" font-size="11" fill="#56657a">Drops: groups with &lt;2 hits</text>
+</g>
+<g data-stage="affine">
+<rect x="16" y="847" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="866.96" font-size="11" fill="#56657a" font-weight="600">Base level alignment · If paired, weak</text>
+<text x="28" y="889.04" font-size="14" fill="#202c3a" font-weight="600">Align with affine gaps</text>
+<text x="28" y="909.32" font-size="12" fill="#56657a">Use half-band 10 for up to 40 paired candidates per pass; gap cost</text>
+<text x="28" y="924.32" font-size="12" fill="#56657a">6+length; full query, free reference ends.</text>
+</g>
+<g data-stage="dense">
+<rect x="16" y="960" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="979.96" font-size="11" fill="#56657a" font-weight="600">Seeding · If paired, score low</text>
+<text x="28" y="1002.04" font-size="14" fill="#202c3a" font-weight="600">Reseed weak mates</text>
+<text x="28" y="1022.32" font-size="12" fill="#56657a">No candidate or score &lt;floor(0.8L): retry with all valid 16-mers,</text>
+<text x="28" y="1037.32" font-size="12" fill="#56657a">realign and merge up to 16 candidates.</text>
+</g>
+<g data-stage="mate_rescue">
+<rect x="16" y="1073" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1092.96" font-size="11" fill="#56657a" font-weight="600">Paired end handling · If pair test fails</text>
+<text x="28" y="1115.04" font-size="14" fill="#202c3a" font-weight="600">Rescue mate placements</text>
+<text x="28" y="1135.32" font-size="12" fill="#56657a">Scan opposite-strand insert windows from up to 2 placed candidates;</text>
+<text x="28" y="1150.32" font-size="12" fill="#56657a">refine the best ungapped start.</text>
+</g>
+<g data-stage="pair">
+<rect x="16" y="1186" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1205.96" font-size="11" fill="#56657a" font-weight="600">Paired end handling · If 2+ files</text>
+<text x="28" y="1228.04" font-size="14" fill="#202c3a" font-weight="600">Choose mate placements</text>
+<text x="28" y="1248.32" font-size="12" fill="#56657a">Rank same-contig, opposite-strand pairs by mate scores + bonus −</text>
+<text x="28" y="1263.32" font-size="12" fill="#56657a">insert penalty; else use independent hits.</text>
+</g>
+<g data-stage="cigar">
+<rect x="16" y="1299" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1318.96" font-size="11" fill="#56657a" font-weight="600">If 1 file</text>
+<text x="28" y="1341.04" font-size="14" fill="#202c3a" font-weight="600">Build CIGAR from anchors</text>
+<text x="28" y="1361.32" font-size="12" fill="#56657a">Merge anchors on one contig; infer M/I/D gaps and M/S ends from</text>
+<text x="28" y="1376.32" font-size="12" fill="#56657a">coordinates without base alignment.</text>
+</g>
+<g data-stage="confidence">
+<rect x="16" y="1412" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1431.96" font-size="11" fill="#56657a" font-weight="600">Mapping quality</text>
+<text x="28" y="1454.04" font-size="14" fill="#202c3a" font-weight="600">Assign MAPQ and emit SAM</text>
+<text x="28" y="1474.32" font-size="12" fill="#56657a">Score-margin MAPQ 0–60; paired repeat caps ≤20 or 8; write one</text>
+<text x="28" y="1489.32" font-size="12" fill="#56657a">primary mapped/unmapped SAM record per read.</text>
+</g>
+<g data-input="reference">
+<rect x="16" y="64" width="218" height="48" fill="#edf2f3" rx="6"/>
+<text x="125" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Reference</text>
+<text x="125" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">FASTA</text>
+</g>
+<g data-input="manifest">
+<rect x="246" y="64" width="218" height="48" fill="#edf2f3" rx="6"/>
+<text x="355" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Read manifest</text>
+<text x="355" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">TSV: tech, FASTQ paths</text>
+</g>
+<g>
+<rect x="16" y="1525" width="448" height="48" fill="none" rx="6" stroke="#202c3a" stroke-width="1.5"/>
+<text x="240" y="1545.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Read mappings</text>
+<text x="240" y="1562.96" font-size="11" fill="#56657a" text-anchor="middle">SAM</text>
+</g>
+</svg>
