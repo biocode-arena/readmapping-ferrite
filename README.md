@@ -22,14 +22,12 @@ Rank 8 of 21 in the readmapping Software Ranking, feed of 2026-11-11.
 
 *Figure 1. How Ferrite works. Steps of the default run in the benchmark, summarised by an LLM from the benchmarked source, each anchored to code lines. Tags name the ontology slot.*
 
-It reads a FASTA reference and manifest-listed FASTQ files, using a Python helper for gzip decompression.
-The C++ implementation stores reference bases as byte codes and packed two-bit words, and builds a canonical minimizer index with positions and strand bits.
-Short-read queries prioritize rare seeds within a hit budget and cluster hits by strand and diagonal.
-Candidates undergo packed mismatch counting, with banded affine-gap alignment when needed; weak results trigger denser k-mer queries.
-Pair selection combines alignment scores, a pairing bonus and an estimated insert-length penalty, with window searches for mate rescue.
-Long reads use bounded dynamic programming within up to ten diagonal groups.
-Their CIGARs encode anchor blocks, intervening displacements and extrapolated ends without base-level alignment.
-SAM output contains score-based MAPQ, sets template length to zero and omits sequence and quality.
+- Score short-read candidates by packed mismatch counting, with banded affine-gap alignment when needed
+- Query denser k-mers when results are weak
+- Choose pairs by alignment scores, a pairing bonus and an estimated insert-length penalty
+- Chain long-read anchors with bounded dynamic programming within up to ten diagonal groups
+- Build long-read CIGARs from anchor blocks, displacements and extrapolated ends without base-level alignment
+- Write SAM with score-based MAPQ, template length zero and no sequence or quality
 
 ## Design compared with established tools
 

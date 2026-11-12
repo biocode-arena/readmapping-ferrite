@@ -27,7 +27,7 @@
     {
       "id": "manifest",
       "label": "Read manifest",
-      "format": "TSV: tech, FASTQ paths",
+      "format": "TSV: technology, FASTQ paths",
       "read": true
     }
   ],
@@ -35,7 +35,7 @@
     {
       "id": "index",
       "title": "Index reference minimizers",
-      "detail": "Store canonical minimizer hashes, positions and strands; k/w: paired 16/7, ONT 15/10, HiFi 19/10.",
+      "detail": "Store canonical minimizer hashes, positions and strands; k/window: paired 16/7, ONT 15/10, HiFi 19/10.",
       "methods": [
         "reference_index/seed_hash_table/kmer_position_table",
         "seeding/subsampled_seeds/minimizers"
@@ -446,7 +446,7 @@
     {
       "id": "chain",
       "title": "Chain anchors",
-      "detail": "Collinear DP: 40 predecessors, or 16 if >4,000 anchors; stop when hits × k < floor(best/4).",
+      "detail": "Collinear DP: 40 predecessors, or 16 if >4,000 anchors; stop at hits × k < floor(best score/4).",
       "methods": [
         "candidate_selection/anchor_chaining/colinear_chaining_dp",
         "candidate_selection/candidate_screening/relative_score_cutoff"
